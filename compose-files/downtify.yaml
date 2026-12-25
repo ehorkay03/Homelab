@@ -1,0 +1,37 @@
+services:
+  downtify:
+    container_name: downtify
+    image: ghcr.io/henriquesebastiao/downtify:latest
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - '127.0.0.1:PORT:PORT'
+    environment:
+      - DOWNTIFY_PORT=8451
+      - DATABASE_URL=postgresql://downtify:${POSTGRES_PASSWORD:-downtify}@postgres:5432/downtify
+    volumes:
+      - ./downloads:/downloads
+      - downtify_data:/data
+
+  postgres:
+    container_name: downtify-postgres
+    image: 'postgres:17-alpine'
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: downtify
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-downtify}
+      POSTGRES_DB: downtify
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U downtify -d downtify']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+volumes:
+  downtify_data:
+  pgdata:

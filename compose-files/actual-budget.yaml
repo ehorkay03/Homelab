@@ -1,0 +1,9 @@
+services:
+  actual_server:
+    image: actualbudget/actual-server:latest
+    container_name: actual_server
+    ports:
+      - "PORT:5006"
+    volumes:
+      - ./actual-data:/data
+    restart: unless-stopped

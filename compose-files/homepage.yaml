@@ -1,0 +1,73 @@
+services:
+  homepage:
+    image: ghcr.io/gethomepage/homepage:latest
+    container_name: homepage
+    restart: unless-stopped
+    environment:
+      HOMEPAGE_ALLOWED_HOSTS: tail.net:PORT
+      HOMEPAGE_VAR_GLANCES_PASSWORD: "<password>"
+      PUID: 1000
+      PGID: 1000
+      TZ: America/Detroit
+    ports:
+      - "127.0.0.1:PORT:PORT"
+    volumes:
+      - ./config:/app/config
+      - /home/<user>/stack/homepage/icons:/app/public/icons
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    networks:
+      - default
+      - pihole
+      - immich
+      - seafile
+      - beszel
+      - odysseus
+      - godseye
+      - speedtest
+      - downtify
+      - media
+      - vault
+      - paperless
+      - stirling
+      - actual
+
+networks:
+  pihole:
+    name: pihole_default
+    external: true
+  immich:
+    name: immich_default
+    external: true
+  seafile:
+    name: seafile-net
+    external: true
+  odysseus:
+    name: odysseus_default
+    external: true
+  vault:
+    name: vaultwarden_default
+    external: true
+  beszel:
+    name: beszel_default
+    external: true
+  godseye:
+    name: gods-eye-view_default
+    external: true
+  speedtest:
+    name: speedtest-tracker_default
+    external: true
+  downtify:
+    name: downtify_default
+    external: true
+  media:
+    name: media_default
+    external: true
+  stirling:
+    name: stirling-pdf_default
+    external: true
+  paperless:
+    name: paperless_default
+    external: true
+  actual:
+    name: actual-budget_default
+    external: true
