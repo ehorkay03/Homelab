@@ -1,7 +1,7 @@
 # Homelab
 This is the hub for all information regarding my homelab. 
 
-Current setup:
+## Current setup:
 	Laptop (Acer Aspire Lite)
 		OS: Debian 13 (TRIXIE)
 		CPU: Ryzen 5 5500U
