@@ -1,0 +1,13 @@
+services:
+  tapmap:
+    image: olalie/tapmap:latest
+    container_name: tapmap
+    network_mode: host
+    environment:
+      TAPMAP_IN_DOCKER: "1"
+      TAPMAP_HOST: "127.0.0.1"
+      TZ: America/Detroit
+      APP_URL: tail.net:PORT
+    volumes:
+      - ./data:/data
+    restart: unless-stopped

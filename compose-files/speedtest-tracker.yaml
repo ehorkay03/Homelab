@@ -1,0 +1,17 @@
+services:
+  speedtest-tracker:
+#    image: ghcr.io/alexjustesen/speedtest-tracker:latest
+    image: lscr.io/linuxserver/speedtest-tracker:v1.15.3-ls187
+    container_name: speedtest-tracker
+    ports:
+      - "127.0.0.1:PORT:80"
+    environment:
+      - APP_KEY=<key>
+      - APP_URL=tail.net:PORT
+      - DB_CONNECTION=sqlite
+      - SPEEDTEST_SCHEDULE=*/30 * * * *  # Every 30 Minutes
+      - APP_TIMZEONE=America/Detroit
+      - DISPLAY_TIMEZONE=America/Detroit
+    volumes:
+      - ./config:/config
+    restart: unless-stopped
