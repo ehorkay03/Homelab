@@ -1,0 +1,26 @@
+services:
+  gluetun:
+    image: qmcgaw/gluetun:latest
+    container_name: gluetun
+    cap_add:
+      - NET_ADMIN
+    ports:
+      - 8888:8888/tcp   # HTTP proxy
+      - 127.0.0.1:PORT:PORT/tcp
+      - 6881:6881/tcp
+      - 6881:6881/udp
+    environment:
+      - VPN_SERVICE_PROVIDER=custom
+      - VPN_TYPE=wireguard
+      - WIREGUARD_PRIVATE_KEY=<key>
+      - WIREGUARD_ADDRESSES=<addresses>
+      - WIREGUARD_PUBLIC_KEY=<key>
+      - WIREGUARD_ENDPOINT_IP=<endpoint ip>
+      - WIREGUARD_ENDPOINT_PORT=<endpoint port>
+# Optional to override Hide.me's DNS (May be needed for pi-hole? Not sure yet)
+#      - WIREGUARD_DNS=x.x.x.x
+      - FIREWALL_OUTBOUND_SUBNETS=<firewall subnets>
+      - LOG_LEVEL=info
+      - TZ=America/Detroit
+    restart: unless-stopped
+ej@TUF:~/Desktop/arch$ 
