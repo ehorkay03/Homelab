@@ -1,5 +1,7 @@
 All instances of my local IP and ports have been replaced with the following: `E.E.E.E:PORT`. All remaining IP's are either localhost, or internal container ports that you can either change or leave as is. I recommend leaving them as is unless you already have something on that port. (If you are intending to copy my exact configuration, simply replace with your IP and port of choice.)
 
+appearances of my tailnet appear as `https://tail.net:PORT` and should be replaced with your own tailnet addresses.
+
 The <user> is obviously replacing my user. Input your user, find it with `whoami`.
 
 Images:
