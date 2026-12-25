@@ -1,0 +1,91 @@
+include:
+  - /home/<user>/stack/gluetun/docker-compose.yml
+
+services:
+  jellyfin: # https://jellyfin.org
+    image: jellyfin/jellyfin:latest
+    container_name: jellyfin
+    # Optional - specify the uid and gid you would like Jellyfin to use instead of root
+    user: 1000:1000
+    ports:
+#      - 127.0.0.1:PORT:8096/tcp
+      - "E.E.E.E:PORT:8096/tcp"
+      - "E.E.E.E:PORT:8920/tcp"
+    volumes:
+      - /mnt/raid/media/library:/media
+      - /home/<user>/stack/media/jellyfin/config:/config
+      - /home/<user>/stack/media/jellyfin/cache:/cache
+      - /home/<user>/stack/media/certs:/certs:ro
+    restart: unless-stopped
+    # Optional - alternative address used for autodiscovery
+    environment:
+      - JELLYFIN_PublishedServerUrl=https://tail.net:PORT
+
+  qbittorrent: # https://www.qbittorrent.org/
+    image: lscr.io/linuxserver/qbittorrent:latest
+    container_name: qbittorrent
+    network_mode: "service:gluetun"
+    depends_on:
+      gluetun:
+        condition: service_healthy
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=America/Detroit
+      - WEBUI_PORT=PORT
+      - TORRENTING_PORT=6881
+    volumes:
+      - /home/<user>/stack/media/qbittorrent/config:/config
+      - /mnt/raid/media:/media
+    stop_grace_period: "10s" #optional
+    restart: unless-stopped
+
+  sonarr: # https://sonarr.tv/
+    image: lscr.io/linuxserver/sonarr:latest
+    container_name: sonarr
+#    network_mode: "service:gluetun"
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=America/Detroit
+    volumes:
+      - /home/<user>/stack/media/sonarr/config:/config
+      - /mnt/raid/media:/media
+    ports:
+      - 127.0.0.1:PORT:8989
+    restart: unless-stopped
+
+  radarr: # https://radarr.video
+    image: lscr.io/linuxserver/radarr:latest
+    container_name: radarr
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=America/Detroit
+    volumes:
+      - /home/<user>/stack/media/radarr/data:/config
+      - /mnt/raid/media:/media
+    ports:
+    - 127.0.0.1:PORT:7878
+    restart: unless-stopped
+
+  prowlarr: # PROWLARRRRRRRRR
+    image: lscr.io/linuxserver/prowlarr:latest
+    container_name: prowlarr
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=America/Detroit
+    volumes:
+      - /home/<user>/stack/media/prowlarr/config:/config
+    ports:
+      - 127.0.0.1:PORT:9696
+    restart: unless-stopped
+
+  flaresolverr: # Indexer for prowlarr
+    image: ghcr.io/flaresolverr/flaresolverr:latest
+    container_name: flaresolverr
+    environment:
+      - LOG_LEVEL=info
+      - TZ=America/Detroit
+    restart: unless-stopped
